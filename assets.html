@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}All Assets – Chennai Infrastructure Portal{% endblock %}
+
+{% block hero_title %}Infrastructure Assets{% endblock %}
+{% block hero_subtitle %}Browse and filter roads, utilities and public facilities across Chennai{% endblock %}
+
+{% block content %}
+<div class="card card-portal mb-4">
+    <div class="card-body">
+        <form method="get" action="{{ url_for('assets') }}" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small text-muted text-uppercase" style="letter-spacing: 0.08em;">Type</label>
+                <select name="type" class="form-select form-select-sm">
+                    <option value="">All types</option>
+                    {% for t in asset_types %}
+                    <option value="{{ t }}" {% if filter_type == t %}selected{% endif %}>{{ t }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small text-muted text-uppercase" style="letter-spacing: 0.08em;">Condition</label>
+                <select name="condition" class="form-select form-select-sm">
+                    <option value="">All conditions</option>
+                    {% for c in condition_statuses %}
+                    <option value="{{ c }}" {% if filter_condition == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-portal btn-sm">Apply filters</button>
+                <a href="{{ url_for('assets') }}" class="btn btn-outline-portal btn-sm">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card card-portal overflow-hidden">
+    <div class="card-body p-0">
+        {% if assets %}
+        <div class="table-responsive">
+            <table class="table table-portal mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Department</th>
+                        <th>Location</th>
+                        <th>Condition</th>
+                        <th>Last inspection</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for asset in assets %}
+                    <tr>
+                        <td><a href="{{ url_for('asset_detail', id=asset.id) }}">{{ asset.name }}</a></td>
+                        <td>{{ asset.type }}</td>
+                        <td>{{ asset.department }}</td>
+                        <td>{{ asset.location }}</td>
+                        <td>
+                            <span class="badge {% if asset.condition_status == 'Good' %}badge-good{% elif asset.condition_status == 'Moderate' %}badge-moderate{% else %}badge-poor{% endif %}">{{ asset.condition_status }}</span>
+                        </td>
+                        <td>{{ asset.last_inspection_date.strftime('%Y-%m-%d') if asset.last_inspection_date else '—' }}</td>
+                        <td>
+                            <a href="{{ url_for('asset_detail', id=asset.id) }}" class="btn btn-outline-portal btn-sm">View</a>
+                            <a href="{{ url_for('edit_asset', id=asset.id) }}" class="btn btn-outline-portal btn-sm">Edit</a>
+                            <a href="{{ url_for('delete_asset', id=asset.id) }}" class="btn btn-outline-portal btn-sm text-danger" onclick="return confirm('Delete this asset?');">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted p-4 mb-0">No assets match your filters. <a href="{{ url_for('assets') }}">Clear filters</a> or <a href="{{ url_for('add_asset') }}">add an asset</a>.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

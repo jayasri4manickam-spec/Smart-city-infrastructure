@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ asset.name }} – Chennai Infrastructure Portal{% endblock %}
+
+{% block hero %}{% endblock %}
+{% block content %}
+<nav class="mb-4">
+    <a href="{{ url_for('assets') }}" class="btn btn-outline-portal btn-sm">← Back to assets</a>
+</nav>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card card-portal mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center border-bottom border-secondary py-3">
+                <h4 class="mb-0">{{ asset.name }}</h4>
+                <span class="badge {% if asset.condition_status == 'Good' %}badge-good{% elif asset.condition_status == 'Moderate' %}badge-moderate{% else %}badge-poor{% endif %}">{{ asset.condition_status }}</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4 text-muted">Type</dt>
+                            <dd class="col-sm-8">{{ asset.type }}</dd>
+                            <dt class="col-sm-4 text-muted">Department</dt>
+                            <dd class="col-sm-8">{{ asset.department }}</dd>
+                            <dt class="col-sm-4 text-muted">Location</dt>
+                            <dd class="col-sm-8">{{ asset.location }}</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-5 text-muted">Installation date</dt>
+                            <dd class="col-sm-7">{{ asset.installation_date.strftime('%Y-%m-%d') if asset.installation_date else '—' }}</dd>
+                            <dt class="col-sm-5 text-muted">Last inspection</dt>
+                            <dd class="col-sm-7">{{ asset.last_inspection_date.strftime('%Y-%m-%d') if asset.last_inspection_date else '—' }}</dd>
+                        </dl>
+                    </div>
+                </div>
+                {% if asset.notes %}
+                <hr class="border-secondary my-3">
+                <dt class="text-muted small">Notes</dt>
+                <dd class="mb-0">{{ asset.notes }}</dd>
+                {% endif %}
+            </div>
+            <div class="card-footer border-top border-secondary py-3">
+                <a href="{{ url_for('edit_asset', id=asset.id) }}" class="btn btn-portal btn-sm">Edit</a>
+                <a href="{{ url_for('delete_asset', id=asset.id) }}" class="btn btn-outline-portal btn-sm text-danger" onclick="return confirm('Delete this asset?');">Delete</a>
+            </div>
+        </div>
+    </div>
+    <!-- Right column intentionally left free of imagery for a clean, data-focused view -->
+</div>
+{% endblock %}

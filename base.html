@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chennai Urban Infrastructure Portal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #020617;
+            --bg-card: #020617;
+            --bg-subtle: #0b1120;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.22);
+            --accent-strong: #0ea5e9;
+            --text-main: #f9fafb;
+            --text-muted: #e5e7eb;
+            --border-soft: #1f2937;
+            --radius: 14px;
+            --radius-sm: 9px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at top left, #0f172a 0, #020617 40%, #020617 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Nav */
+        .navbar {
+            background: linear-gradient(90deg, #020617, #020617) !important;
+            border-bottom: 1px solid #111827;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--text-main) !important;
+            letter-spacing: -0.02em;
+        }
+        .navbar-brand span {
+            color: var(--accent-strong);
+        }
+        .btn-portal {
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+        }
+        .btn-portal:hover {
+            background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+            color: #ffffff;
+        }
+        .btn-outline-portal {
+            border: 1px solid #1f2937;
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+            background: #020617;
+        }
+        .btn-outline-portal:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        /* Hero (no images; just shapes) */
+        .hero {
+            margin: 18px 0 18px 0;
+            border-radius: var(--radius);
+            background:
+                radial-gradient(circle at top right, rgba(56, 189, 248, 0.25), transparent 55%),
+                radial-gradient(circle at bottom left, rgba(15, 23, 42, 0.9), transparent 60%),
+                #020617;
+            border: 1px solid #1f2937;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .hero-main {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .hero-title {
+            font-size: 1.25rem;
+            font-weight: 650;
+            color: #f9fafb;
+        }
+        .hero-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .hero-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.95);
+            color: #e5e7eb;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1px solid #1f2937;
+            white-space: nowrap;
+        }
+
+        /* Cards and tables */
+        .card-portal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+        }
+        .stat-card {
+            border-left: 4px solid var(--accent);
+        }
+        .badge-good {
+            background: #16a34a;
+            color: #f9fafb;
+        }
+        .badge-moderate {
+            background: #f59e0b;
+            color: #111827;
+        }
+        .badge-poor {
+            background: #dc2626;
+            color: #f9fafb;
+        }
+
+        .text-muted {
+            color: var(--text-main) !important;
+        }
+
+        .table-portal {
+            --bs-table-bg: transparent;
+            --bs-table-border-color: var(--border-soft);
+            color: var(--text-main);
+        }
+        .table-portal thead th {
+            border-color: var(--border-soft);
+            color: var(--text-main);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            background-color: #020617;
+        }
+        .table-portal tbody td {
+            border-color: var(--border-soft);
+            vertical-align: middle;
+        }
+        .table-portal tbody tr:hover {
+            background: #020617;
+        }
+
+        .form-control, .form-select {
+            background: #020617;
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+            color: var(--text-main);
+        }
+        .form-control::placeholder {
+            color: var(--text-main);
+        }
+
+        /* Force all common text elements to use dull white */
+        body,
+        h1, h2, h3, h4, h5, h6,
+        p, span, small,
+        label, .form-label, .form-text,
+        th, td, dt, dd {
+            color: var(--text-main) !important;
+        }
+
+        a:not(.btn) {
+            color: var(--accent-strong);
+            text-decoration: none;
+        }
+        a:not(.btn):hover {
+            color: var(--accent);
+        }
+
+        footer {
+            margin-top: 32px;
+            padding: 12px 0 24px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            border-top: 1px solid var(--border-soft);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('dashboard') }}">Chennai <span>Infrastructure</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <div class="navbar-nav ms-auto gap-2">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-portal btn-sm">Dashboard</a>
+                    <a href="{{ url_for('assets') }}" class="btn btn-outline-portal btn-sm">All Assets</a>
+                    <a href="{{ url_for('add_asset') }}" class="btn btn-portal btn-sm">+ Add Asset</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-3">
+        {% block hero %}
+        <div class="hero">
+            <div class="hero-main">
+                <div class="hero-title">{% block hero_title %}Chennai Urban Infrastructure{% endblock %}</div>
+                <div class="hero-subtitle">{% block hero_subtitle %}Status of roads, utilities, and public facilities in the city{% endblock %}</div>
+            </div>
+            <div class="hero-pill">
+                Live city asset overview
+            </div>
+        </div>
+        {% endblock %}
+
+        {% block content %}{% endblock %}
+
+        <footer>
+            Chennai Urban Infrastructure Data Portal
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

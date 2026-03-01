@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Add Asset – Chennai Infrastructure Portal{% endblock %}
+
+{% block hero_title %}Add Infrastructure Asset{% endblock %}
+{% block hero_subtitle %}Register a new road, utility or public facility in Chennai{% endblock %}
+
+{% block content %}
+{% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card card-portal p-4">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input class="form-control" name="name" placeholder="e.g. Marina Beach Road" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Type</label>
+                    <select class="form-select" name="type" required>
+                        {% for t in asset_types %}
+                        <option value="{{ t }}">{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Department</label>
+                    <input class="form-control" name="department" placeholder="e.g. Greater Chennai Corporation" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input class="form-control" name="location" placeholder="Address or area in Chennai" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Installation date</label>
+                        <input class="form-control" type="date" name="installation_date" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Condition</label>
+                        <select class="form-select" name="condition_status" required>
+                            {% for c in condition_statuses %}
+                            <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Last inspection date</label>
+                    <input class="form-control" type="date" name="last_inspection_date" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Notes (optional)</label>
+                    <textarea class="form-control" name="notes" rows="3" placeholder="Additional details"></textarea>
+                </div>
+                <button type="submit" class="btn btn-portal">Add asset</button>
+                <a href="{{ url_for('assets') }}" class="btn btn-outline-portal ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+    <!-- Right column intentionally empty (previously held an image) -->
+</div>
+{% endblock %}
